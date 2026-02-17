@@ -16,8 +16,22 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from rest_framework import routers
+from tasks.views import TaskViewSet
+from tasks.views import RegisterViewSet
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+
+#debemos crear un router para las vistas de drf
+
+router = routers.DefaultRouter() #sirve oara crear endpoints
+
+router.register(r'tasks', TaskViewSet, basename='tasks') #registramos la vista en el router, el primer argumento es el prefijo de la url, el segundo es la vista que queremos registrar
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('tasks/', include('tasks.urls')),
+    path('api/', include(router.urls)), 
+    path('api/auth/', RegisterViewSet.as_view(), name='register'),
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]

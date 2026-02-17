@@ -1,6 +1,10 @@
 from django.http import HttpResponse
 from .models import Task
 from django.shortcuts import render, redirect
+from rest_framework import viewsets, generics
+from .serializers import TaskSerializer, UserSerializer
+from django.contrib.auth.models import User
+from rest_framework.permissions import AllowAny, IsAuthenticated
 
 
 def home(request):
@@ -28,3 +32,15 @@ def create_task(request):
     
     else:
         return render(request, 'tasks/create_task.html')
+
+class TaskViewSet(viewsets.ModelViewSet):
+    queryset = Task.objects.all()
+    serializer_class = TaskSerializer
+    ##que va a hacer esto? va a crear un endpoint. genera el crud para este modelo.
+    permission_classes = [IsAuthenticated] 
+
+
+class RegisterViewSet(generics.CreateAPIView):
+    queryset = User.objects.all()
+    permission_classes = [AllowAny] 
+    serializer_class = UserSerializer
