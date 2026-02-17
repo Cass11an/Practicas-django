@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %} Crear tarea {% endblock %}
+
+{% block content %}
+    <h1> Crear nueva tarea </h1>
+    <form method="POST" action="{% url 'create_task' %}">
+        {% csrf_token %}
+        <div>
+        <label for="title">Título:</label><br>
+        <input type="text" id="title" name="title" required><br><br>
+        </div>
+        
+        </div>
+        <label for="description">Descripción:</label><br>
+        <textarea id="description" name="description"></textarea><br><br>
+        </div>
+
+        <button type="submit">Crear tarea</button>
+
+    </form>
+
+{% endblock %}

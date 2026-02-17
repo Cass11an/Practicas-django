@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %} {{pageTitle}} {% endblock %}
+
+{% block content %}
+    <h1>{{pageTitle}}</h1>
+    {% if tasks %}
+        <ul>
+            {% for task in tasks %}
+                <li>
+                    <strong>{{ task.title }}</strong><br>
+                    <p>{{ task.description }}</p>
+                    {% if task.completed %}
+                        <span style="color: green;">Completed</span>
+                    {% else %}
+                        <span style="color: red;">Pending</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No tasks available.</p>
+    {% endif %}
+{% endblock %}
